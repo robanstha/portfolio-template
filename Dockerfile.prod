@@ -10,7 +10,7 @@ RUN npm ci && npm cache clean --force
 COPY src/ .
 RUN npm run build -- --configuration production
 
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 
 LABEL maintainer="robanstha" \
       description="Production Angular portfolio application" \
