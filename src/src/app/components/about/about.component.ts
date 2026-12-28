@@ -1,74 +1,88 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { fadeInUp } from '../../shared/animations';
+import { principles } from '../../core/data/profile';
 
 @Component({
   selector: 'app-about',
   standalone: true,
   imports: [CommonModule],
   template: `
-    <section id="about" class="about-section">
+    <section id="about" class="section about-section">
       <div class="container">
-        <div class="section-header" [@fadeInUp]>
-          <h2>About</h2>
-          <p>A full stack engineer who cares about product quality, performance, and the details people feel.</p>
+        <div class="section-header">
+          <p class="section-kicker">About</p>
+          <h2>A short introduction, written in your own voice.</h2>
         </div>
 
-        <div class="about-grid" [@fadeInUp]>
-          <p>
-            I design and build web applications end to end: Angular and TypeScript on the frontend,
-            Node.js services behind them, and Docker-based delivery so the same app can run locally,
-            in CI, or on GitHub Pages.
-          </p>
-          <p>
-            This template is meant to be customized. Update the copy, project list, and contact links,
-            then push to <code>main</code> to publish the site.
-          </p>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              Use this section to explain what you do, the problems you like to solve, and the kind of teams
+              you work best with. Two or three short paragraphs are enough.
+            </p>
+            <p>
+              Mention the stack only where it supports the story. Readers remember outcomes, judgment, and
+              collaboration more than a list of tools.
+            </p>
+            <p>
+              Replace the sample principles on the right with the habits that actually describe your work.
+            </p>
+          </div>
+
+          <div class="principles">
+            <article *ngFor="let principle of principles">
+              <h3>{{ principle.title }}</h3>
+              <p>{{ principle.body }}</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
   `,
   styles: [`
     .about-section {
-      padding: 6rem 2rem;
-      background: #0A0E27;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-header h2 {
-      font-size: 2.5rem;
-      color: #E8EAED;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-header p,
-    .about-grid p {
-      color: #9CA3AF;
-      line-height: 1.8;
-      font-size: 1.05rem;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.015));
     }
 
     .about-grid {
       display: grid;
-      gap: 1.25rem;
-      max-width: 760px;
-      margin: 0 auto;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
     }
 
-    code {
-      color: #00D9FF;
-      font-family: 'JetBrains Mono', monospace;
+    .about-copy {
+      display: grid;
+      gap: 1.1rem;
     }
-  `],
-  animations: [fadeInUp]
+
+    .about-copy p {
+      font-size: 1.08rem;
+    }
+
+    .principles {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .principles article {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.3rem;
+    }
+
+    .principles h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  `]
 })
-export class AboutComponent {}
+export class AboutComponent {
+  readonly principles = principles;
+}
