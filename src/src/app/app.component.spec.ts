@@ -19,13 +19,13 @@ describe('AppComponent', () => {
   it('should expose the portfolio title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toContain('Roban Shrestha');
+    expect(app.title).toContain('Your Name');
   });
 
   it('should render the hero heading', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Full Stack Software');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Your Name');
   });
 });
