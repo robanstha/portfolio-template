@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { profile } from '../../core/data/profile';
+import { fadeInUp } from '../../shared/animations';
 
 interface ContactForm {
   name: string;
@@ -14,10 +14,10 @@ interface ContactForm {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './contact.component.html',
-  styleUrls: ['./contact.component.scss']
+  styleUrls: ['./contact.component.scss'],
+  animations: [fadeInUp]
 })
 export class ContactComponent {
-  readonly profile = profile;
   submitted = false;
   contactForm: ContactForm = {
     name: '',
@@ -26,11 +26,10 @@ export class ContactComponent {
   };
 
   onSubmit(): void {
-    const subject = encodeURIComponent(`Portfolio note from ${this.contactForm.name}`);
-    const body = encodeURIComponent(
-      `${this.contactForm.message}\n\nFrom: ${this.contactForm.name} <${this.contactForm.email}>`
-    );
-    window.location.href = `mailto:${this.profile.email}?subject=${subject}&body=${body}`;
+    const { name, email, message } = this.contactForm;
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\nFrom: ${name} <${email}>`);
+    window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`;
     this.submitted = true;
   }
 }

@@ -24,9 +24,9 @@ import { FooterComponent } from './components/footer/footer.component';
     FooterComponent
   ],
   template: `
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#hero">Skip to content</a>
     <app-navigation></app-navigation>
-    <main id="main">
+    <main>
       <app-hero></app-hero>
       <app-about></app-about>
       <app-skills></app-skills>
@@ -44,5 +44,5 @@ import { FooterComponent } from './components/footer/footer.component';
   `]
 })
 export class AppComponent {
-  title = 'Your Name - Full Stack Engineer';
+  title = 'Your Name - Full Stack Engineer & UI/UX Designer';
 }

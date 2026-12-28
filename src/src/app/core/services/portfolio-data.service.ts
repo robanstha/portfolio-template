@@ -12,17 +12,17 @@ import { Project, Skill, SkillCategory, Experience, PortfolioConfig } from '../m
 })
 export class PortfolioDataService {
   private readonly portfolioConfig: PortfolioConfig = {
-    name: 'Your Name',
-    title: 'Full Stack Engineer',
+    name: 'Rajan Shrestha',
+    title: 'Full Stack Software Engineer',
     description: 'Building elegant, scalable solutions with modern technologies',
-    email: 'hello@example.com',
-    location: 'City, Country',
+    email: 'rajan@example.com',
+    location: 'San Francisco, CA',
     profileImage: 'assets/profile.jpg',
     resumeUrl: 'assets/resume.pdf',
     socialLinks: [
-      { platform: 'github', url: 'https://github.com/your-username', label: 'GitHub' },
-      { platform: 'linkedin', url: 'https://linkedin.com/in/your-username', label: 'LinkedIn' },
-      { platform: 'twitter', url: 'https://twitter.com/your-username', label: 'Twitter' }
+      { platform: 'github', url: 'https://github.com/robanstha', label: 'GitHub' },
+      { platform: 'linkedin', url: 'https://linkedin.com/in/robanstha', label: 'LinkedIn' },
+      { platform: 'twitter', url: 'https://twitter.com/robanstha', label: 'Twitter' }
     ]
   };
 
@@ -36,7 +36,7 @@ export class PortfolioDataService {
       thumbnail: 'assets/projects/ecommerce-thumb.jpg',
       technologies: ['Angular', 'Node.js', 'MongoDB', 'Stripe'],
       link: 'https://ecommerce-demo.com',
-      github: 'https://github.com/your-username/ecommerce',
+      github: 'https://github.com/robanstha/ecommerce',
       featured: true,
       category: 'Full Stack'
     },
@@ -49,7 +49,7 @@ export class PortfolioDataService {
       thumbnail: 'assets/projects/task-mgmt-thumb.jpg',
       technologies: ['React', 'Firebase', 'Material-UI', 'Redux'],
       link: 'https://tasks-app.com',
-      github: 'https://github.com/your-username/task-app',
+      github: 'https://github.com/robanstha/task-app',
       featured: true,
       category: 'Frontend'
     },
@@ -61,7 +61,7 @@ export class PortfolioDataService {
       thumbnail: 'assets/projects/analytics-thumb.jpg',
       technologies: ['Angular', 'Python', 'TensorFlow', 'PostgreSQL'],
       link: 'https://analytics-dashboard.com',
-      github: 'https://github.com/your-username/analytics',
+      github: 'https://github.com/robanstha/analytics',
       category: 'Data Science'
     },
     {
@@ -72,7 +72,7 @@ export class PortfolioDataService {
       thumbnail: 'assets/projects/chat-thumb.jpg',
       technologies: ['Angular', 'Node.js', 'Socket.io', 'Redis'],
       link: 'https://chat-app-demo.com',
-      github: 'https://github.com/your-username/chat-app',
+      github: 'https://github.com/robanstha/chat-app',
       category: 'Full Stack'
     }
   ];
