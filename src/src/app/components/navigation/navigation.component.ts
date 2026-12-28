@@ -11,7 +11,7 @@ import { fadeIn, slideInDown } from '../../shared/animations';
     <nav class="navbar" [class.scrolled]="isScrolled" [@slideInDown]>
       <div class="navbar-container">
         <!-- Logo -->
-        <a href="#" class="logo">
+        <a href="#hero" class="logo" (click)="scrollTo('hero', $event)">
           <span class="logo-bracket">&lt;</span>
           <span class="logo-text">Roban</span>
           <span class="logo-bracket">/&gt;</span>
@@ -31,12 +31,12 @@ import { fadeIn, slideInDown } from '../../shared/animations';
 
         <!-- Desktop Navigation -->
         <ul class="nav-links" [class.mobile-open]="mobileMenuOpen">
-          <li><a href="#hero" (click)="scrollTo('hero')">Home</a></li>
-          <li><a href="#about" (click)="scrollTo('about')">About</a></li>
-          <li><a href="#skills" (click)="scrollTo('skills')">Skills</a></li>
-          <li><a href="#projects" (click)="scrollTo('projects')">Projects</a></li>
-          <li><a href="#experience" (click)="scrollTo('experience')">Experience</a></li>
-          <li><a href="#contact" (click)="scrollTo('contact')">Contact</a></li>
+          <li><a href="#hero" (click)="scrollTo('hero', $event)">Home</a></li>
+          <li><a href="#about" (click)="scrollTo('about', $event)">About</a></li>
+          <li><a href="#skills" (click)="scrollTo('skills', $event)">Skills</a></li>
+          <li><a href="#projects" (click)="scrollTo('projects', $event)">Projects</a></li>
+          <li><a href="#experience" (click)="scrollTo('experience', $event)">Experience</a></li>
+          <li><a href="#contact" (click)="scrollTo('contact', $event)">Contact</a></li>
         </ul>
 
         <!-- CTA Button -->
@@ -232,7 +232,8 @@ export class NavigationComponent implements OnInit {
     this.mobileMenuOpen = !this.mobileMenuOpen;
   }
 
-  scrollTo(section: string) {
+  scrollTo(section: string, event?: Event) {
+    event?.preventDefault();
     this.mobileMenuOpen = false;
     const element = document.getElementById(section);
     if (element) {

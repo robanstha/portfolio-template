@@ -1,2 +1,7 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files
+
 .angular
 node_modules
+dist
+coverage
+out-tsc

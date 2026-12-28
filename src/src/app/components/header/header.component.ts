@@ -15,9 +15,9 @@ import { Observable } from 'rxjs';
           <!-- Logo -->
           <div class="nav-brand">
             <a href="#" class="logo">
-              <span class="logo-icon">{'<'}</span>
+              <span class="logo-icon">&lt;</span>
               <span class="logo-text">RS</span>
-              <span class="logo-icon">{'/>'}</span>
+              <span class="logo-icon">/&gt;</span>
             </a>
           </div>
 

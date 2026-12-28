@@ -41,7 +41,7 @@ services:
       - NODE_ENV=test
     profiles:
       - test
-    command: npm run test -- --watch=false --browsers=ChromeHeadless
+    command: npm run test:ci
 
   # Production build preview
   portfolio-build-preview:

@@ -1,7 +1,7 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ScrollRevealDirective } from '../../shared/scroll-reveal.directive';
 import { CommonModule } from '@angular/common';
+import { fadeInUp } from '../../shared/animations';
 
 interface ContactForm {
   name: string;
@@ -12,16 +12,13 @@ interface ContactForm {
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    ScrollRevealDirective,
-  ],
+  imports: [CommonModule, FormsModule],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  animations: [fadeInUp]
 })
 export class ContactComponent {
+  submitted = false;
   contactForm: ContactForm = {
     name: '',
     email: '',
@@ -29,7 +26,6 @@ export class ContactComponent {
   };
 
   onSubmit(): void {
-    // TODO: Implement contact form submission
-    console.log('Form submitted:', this.contactForm);
+    this.submitted = true;
   }
 }
