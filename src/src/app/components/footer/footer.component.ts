@@ -25,17 +25,17 @@ import { fadeIn } from '../../shared/animations';
             <div class="footer-section">
               <h4>Quick Links</h4>
               <ul>
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
+                <li><a href="#hero" (click)="scrollTo('hero', $event)">Home</a></li>
+                <li><a href="#about" (click)="scrollTo('about', $event)">About</a></li>
+                <li><a href="#skills" (click)="scrollTo('skills', $event)">Skills</a></li>
+                <li><a href="#projects" (click)="scrollTo('projects', $event)">Projects</a></li>
               </ul>
             </div>
 
             <div class="footer-section">
               <h4>Experience</h4>
               <ul>
-                <li><a href="#experience">Career</a></li>
+                <li><a href="#experience" (click)="scrollTo('experience', $event)">Career</a></li>
                 <li><a href="#">Resume</a></li>
                 <li><a href="#">Certifications</a></li>
                 <li><a href="#">Blog</a></li>
@@ -45,13 +45,13 @@ import { fadeIn } from '../../shared/animations';
             <div class="footer-section">
               <h4>Social</h4>
               <div class="social-links">
-                <a href="https://github.com" target="_blank" rel="noopener" title="GitHub">
+                <a href="https://github.com/robanstha" target="_blank" rel="noopener noreferrer" title="GitHub">
                   <span class="icon">🐙</span>
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn">
+                <a href="https://linkedin.com/in/robanstha" target="_blank" rel="noopener noreferrer" title="LinkedIn">
                   <span class="icon">💼</span>
                 </a>
-                <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter">
+                <a href="https://twitter.com/robanstha" target="_blank" rel="noopener noreferrer" title="Twitter">
                   <span class="icon">𝕏</span>
                 </a>
                 <a href="mailto:hello@roban.dev" title="Email">
@@ -66,7 +66,7 @@ import { fadeIn } from '../../shared/animations';
 
           <!-- Footer Bottom -->
           <div class="footer-bottom">
-            <p>&copy; 2024 Roban Shrestha. All rights reserved.</p>
+            <p>&copy; 2026 Roban Shrestha. All rights reserved.</p>
             <p>Built with <span class="heart">❤️</span> using Angular</p>
           </div>
         </div>
@@ -227,4 +227,9 @@ import { fadeIn } from '../../shared/animations';
   `],
   animations: [fadeIn]
 })
-export class FooterComponent {}
+export class FooterComponent {
+  scrollTo(section: string, event: Event) {
+    event.preventDefault();
+    document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+  }
+}

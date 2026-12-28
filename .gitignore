@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+src/node_modules/
+
+# Build output
+dist/
+src/dist/
+src/.angular/
+src/coverage/
+src/out-tsc/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml

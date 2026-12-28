@@ -7,13 +7,18 @@ import { Directive, ElementRef, Input, OnInit, OnDestroy } from '@angular/core';
 export class ScrollRevealDirective implements OnInit, OnDestroy {
   @Input() appScrollReveal = true;
   @Input() threshold = 0.1;
-  
+
   private observer: IntersectionObserver | null = null;
 
   constructor(private el: ElementRef) {}
 
   ngOnInit() {
     if (!this.appScrollReveal) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      this.el.nativeElement.classList.add('revealed');
+      return;
+    }
 
     const options: IntersectionObserverInit = {
       threshold: this.threshold,

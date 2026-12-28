@@ -1,0 +1,101 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+
+      - name: Install dependencies
+        working-directory: src
+        run: npm ci
+
+      - name: Unit tests
+        working-directory: src
+        run: npm run test:ci
+
+  build:
+    name: Build static output
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        working-directory: src
+        run: npm ci
+
+      - name: Resolve base href
+        id: href
+        run: |
+          BASE_PATH="${{ steps.pages.outputs.base_path }}"
+          if [ -z "${BASE_PATH}" ] || [ "${BASE_PATH}" = "/" ]; then
+            echo "value=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=${BASE_PATH%/}/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build production output
+        working-directory: src
+        run: npm run build -- --configuration production --base-href "${{ steps.href.outputs.value }}"
+
+      - name: Prepare Pages output
+        run: |
+          DIST="src/dist/angular-frontend/browser"
+          test -f "${DIST}/index.html"
+          cp "${DIST}/index.html" "${DIST}/404.html"
+          touch "${DIST}/.nojekyll"
+          echo "Deploying output from ${DIST}"
+          ls -la "${DIST}"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: src/dist/angular-frontend/browser
+
+  deploy:
+    name: Deploy output
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

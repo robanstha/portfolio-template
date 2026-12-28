@@ -1,93 +1,55 @@
-name: Build, publish GHCR image and deploy site to gh-pages
+name: Publish Docker image
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
   packages: write
 
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
 jobs:
-  build-and-push:
-    name: Build & Push Docker image to GHCR
+  publish:
+    name: Build and push
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3.4.0
+        uses: docker/login-action@v3
         with:
-          registry: ghcr.io
+          registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and Push the image to GHCR
-        run: |
-          docker build . -f Dockerfile -t ghcr.io/robanstha/portfolio-angular-frontend:latest
-          docker push ghcr.io/robanstha/portfolio-angular-frontend:latest
-
-  build-and-deploy:
-    name: Build site and deploy to gh-pages
-    needs: build-and-push
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
         with:
-          fetch-depth: 0
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=sha
+            type=raw,value=latest,enable={{is_default_branch}}
 
-      - name: Use Node.js
-        uses: actions/setup-node@v4
+      - name: Build and push
+        uses: docker/build-push-action@v6
         with:
-          node-version: '18'
-
-      - name: Install dependencies
-        working-directory: src
-        run: npm ci --legacy-peer-deps
-
-      - name: Build (production)
-        working-directory: src
-        run: npm run build -- --configuration=production --output-path=dist
-
-      - name: Locate client build output (find index.html)
-        run: |
-          set -euo pipefail
-          BASE=src/dist
-          echo "Searching for index.html under $BASE"
-          if [ -f "$BASE/index.html" ]; then
-            DIST="$BASE"
-          else
-            # look for index.html one or two levels deep (handles dist/<project>/browser and dist/browser)
-            CANDIDATE=$(find "$BASE" -maxdepth 3 -type f -name index.html -print -quit || true)
-            if [ -n "$CANDIDATE" ]; then
-              DIST=$(dirname "$CANDIDATE")
-            else
-              echo "ERROR: index.html not found under $BASE"; ls -la "$BASE" || true; exit 1
-            fi
-          fi
-          echo "Found client files in: $DIST"
-          echo "DIST=$DIST" >> $GITHUB_ENV
-
-      - name: Create 404.html for SPA routing
-        run: |
-          set -euo pipefail
-          if [ -z "${DIST:-}" ]; then
-            echo "ERROR: DIST environment variable not set"; exit 1
-          fi
-          if [ ! -f "${DIST}/index.html" ]; then
-            echo "ERROR: index.html not found in ${DIST}"; ls -la "${DIST}"; exit 1
-          fi
-          cp "${DIST}/index.html" "${DIST}/404.html"
-
-      - name: Deploy to gh-pages branch
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GH_PAT }}
-          publish_dir: ${{ env.DIST }}
-          publish_branch: gh-pages
+          context: .
+          file: ./Dockerfile.prod
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
